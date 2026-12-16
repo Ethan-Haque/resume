@@ -17,7 +17,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[margin=0.5in,top=0.35in,bottom=0.35in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -43,7 +43,7 @@
 
 % Section headings: plain bold text with a rule underneath
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.5pt}]
-\titlespacing*{\section}{0pt}{5pt}{3pt}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
 
 % Bullets
 \setlist[itemize]{leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt, label=\textbullet}
@@ -78,18 +78,17 @@
 
 %----------------------------------- SUMMARY ----------------------------------
 \section{Summary}
-Full Stack Developer with 5 years of experience building and shipping production web and mobile
-applications. Lead developer of a same-day delivery and rideshare marketplace, owning the web app,
-two iOS/Android apps, the Node.js backend API, Stripe payments and cloud infrastructure. Strong in
-Angular, React, Next.js, TypeScript, Node.js, MongoDB and Docker.
+Full Stack Developer with 5 years of experience shipping production web and mobile applications. Lead
+developer of a same-day delivery and rideshare marketplace, owning the web app, two iOS/Android apps,
+Node.js API, payments and cloud.
 
 %----------------------------------- SKILLS -----------------------------------
 \section{Skills}
 \textbf{Languages:} TypeScript, JavaScript, HTML, CSS, Python, SQL\\
-\textbf{Frontend:} Angular, React, Next.js, Astro, Tailwind CSS, Framer Motion, responsive design\\
-\textbf{Backend and Databases:} Node.js, Express, REST APIs, Django, MongoDB, PostgreSQL, webhooks, authentication\\
-\textbf{Mobile:} Ionic, Capacitor, iOS and Android app development, App Store and Google Play deployment\\
-\textbf{Cloud, DevOps and APIs:} Docker, CI/CD, Git, DigitalOcean, Firebase, Stripe, Google Maps and Places API, Mapbox
+\textbf{Frontend and Mobile:} Angular, React, Next.js, Astro, Tailwind CSS, Ionic, Capacitor, iOS and Android apps, PWAs\\
+\textbf{Backend and Databases:} Node.js, Express, REST APIs, Server-Sent Events, Django, MongoDB, PostgreSQL, Drizzle ORM\\
+\textbf{Cloud, DevOps and Testing:} Docker, CI/CD, GitHub Actions, Git, DigitalOcean, Firebase, Vitest, Playwright\\
+\textbf{APIs and Services:} Stripe, Google Maps and Places API, Mapbox, Google Cloud Vision
 
 %--------------------------------- EXPERIENCE ---------------------------------
 \section{Experience}
@@ -99,58 +98,66 @@ Angular, React, Next.js, TypeScript, Node.js, MongoDB and Docker.
   \item Lead developer of E-Porter's same-day delivery and rideshare marketplace, turning the founder's
         vision into production features and owning every layer: web app, two mobile apps, backend API
         and cloud infrastructure.
-  \item Architected marketplace payments with Stripe: customer checkout, identity-verified driver
-        onboarding, automated payouts and a multi-wallet earnings ledger.
+  \item Architected Stripe marketplace payments: checkout, identity-verified driver onboarding,
+        automated payouts and a multi-wallet earnings ledger.
   \item Launched a rideshare product line: booking, ride lifecycle, a dynamic fare engine and
         geospatial rider-to-route matching.
-  \item Engineered the front end and real-time features: live driver tracking, location-based job
-        discovery, in-app messaging and multi-channel notifications.
-  \item Shipped two iOS and Android apps and owned the backend and release pipeline: payment webhooks,
-        scheduled jobs, database migrations, containerized CI/CD and app store deployments.
+  \item Built real-time features: live driver tracking, location-based job discovery, in-app messaging
+        and multi-channel notifications.
+  \item Shipped two iOS/Android apps and own the release pipeline: webhooks, scheduled jobs, database
+        migrations, Docker CI/CD and app store releases.
 \end{itemize}
 \tech{Angular, TypeScript, Node.js, Express, MongoDB, Stripe, Ionic, Capacitor, Docker, Google Maps, Mapbox, Firebase}
 
 \job{Full Stack Developer}{Three Trees Technical (consulting for E-Porter)}{Nov 2021 -- Jun 2022}
 \begin{itemize}
   \item Built the first version of the E-Porter delivery platform with a small consulting team.
-  \item Designed responsive web and mobile interfaces for a consistent cross-device experience.
-  \item Built the data models, API controllers and authentication powering payments, logistics and
-        user management.
+  \item Built data models, API controllers, authentication and responsive UIs for payments and logistics.
   \item Hired directly by the client at the end of the engagement to take ownership of the platform.
 \end{itemize}
 \tech{Angular, TypeScript, Node.js, Express, MongoDB, Ionic, Docker, Google Maps, Mapbox, Firebase}
 
 \job{Backend Developer Intern}{Metl Solutions}{May 2021 -- Aug 2021}
 \begin{itemize}
-  \item Built a Microsoft Teams bot with a capstone team, owning chat event handling and backend API
-        integration.
+  \item Built a Microsoft Teams bot with a capstone team, owning chat event handling and API integration
+        (Node.js, Python, Django).
 \end{itemize}
-\tech{Node.js, Python, Django}
+\vspace{3pt}
 
 %---------------------------------- PROJECTS ----------------------------------
 \section{Projects}
 
+\textbf{Splitsheet} \textbar{}
+\href{https://trip.ethanhaque.ca}{trip.ethanhaque.ca} \textbar{}
+\href{https://github.com/Ethan-Haque/splitsheet-web}{github.com/Ethan-Haque/splitsheet-web} \textbar{}
+\href{https://github.com/Ethan-Haque/splitsheet-api}{github.com/Ethan-Haque/splitsheet-api}\par
+\begin{itemize}
+  \item Built and self-host a spreadsheet-style trip expense splitter: Next.js app, Express/PostgreSQL API.
+  \item Built real-time multi-user editing and presence over Server-Sent Events, roles, and undoable history.
+  \item Implemented split modes, settle-up plans, multi-currency, Google Cloud Vision receipt OCR and CSV import.
+  \item Secured with argon2 and rate limiting; offline PWA; Vitest, Supertest and Playwright in CI; Docker deploys.
+\end{itemize}
+\tech{Next.js, React, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, Drizzle ORM, Docker, Vitest, Playwright}
+
+%------------------------------- CLIENT WEBSITES ------------------------------
+\section{Client Websites}
+
 \project{E-Porter Marketing Website}{eporter.com}{https://eporter.com/}
 \begin{itemize}
-  \item Rebuilt the legacy marketing site, cutting load times from over 12s to under 1s for drivers
-        on the go or in rural areas.
-  \item Boosted search visibility with structured data and full SEO metadata.
+  \item Rebuilt the legacy WordPress site with full SEO, cutting load times from over 12s to under 1s.
   \item Built an interactive live map of active driver routes across Canada, fed by the platform's API.
 \end{itemize}
 \tech{Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Mapbox}
 
 \project{Platinum Consulting \& Co. Website}{platinumconsultingco.com}{https://platinumconsultingco.com/}
 \begin{itemize}
-  \item Developed a brand-aligned business website focused on search visibility and user experience.
-  \item Used static site generation for near-instant page loads and top-tier Lighthouse scores.
-  \item Implemented a Google Sheets-based CMS so the client can update content, with automatic
-        redeploys through build hooks.
+  \item Built a static, SEO-focused site for a crane sourcing firm with top-tier Lighthouse scores.
+  \item Built a Google Sheets CMS so the client manages listings, with automatic redeploys via build hooks.
 \end{itemize}
-\tech{Astro, React, Tailwind CSS, Google Sheets CMS, Build Hooks}
+\tech{Astro, React, Tailwind CSS, Google Sheets CMS, Netlify}
 
 %--------------------------------- EDUCATION ----------------------------------
 \section{Education}
 \job{Diploma, Information and Computer Systems}{Camosun College, Victoria, BC}{Sep 2019 -- Aug 2021}
-Coursework in web and mobile programming, database design and software operations.
 
 \end{document}
