@@ -1,276 +1,156 @@
-%-------------------------------------
-% LaTeX Template for Software Engineers
-% Author : Leslie Cheng
-% License : MIT
-%-------------------------------------
+%-------------------------------------------------------------------------------
+% Ethan Haque - Resume
+%
+% ATS / AI-friendly layout:
+%   - Single column, no tables, text boxes, columns or graphics
+%   - No icon fonts: contact details are plain text and full URLs
+%   - Standard section headings (Summary, Skills, Experience, Projects, Education)
+%   - Standard font with a Unicode map so copied/parsed text is clean
+%   - Simple one-level bullet lists
+%
+% Build: pdflatex main.tex
+%-------------------------------------------------------------------------------
 
-\documentclass[letterpaper,11pt]{article}[leftmargin=*]
+\documentclass[letterpaper,10pt]{article}
 
-\usepackage[empty]{fullpage}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
 \usepackage{enumitem}
-\usepackage{ifxetex}
-\ifxetex
-  \usepackage{fontspec}
-  \usepackage[xetex]{hyperref}
-\else
-  \usepackage[utf8]{inputenc}
-  \usepackage[T1]{fontenc}
-  \usepackage[pdftex]{hyperref}
-\fi
-\usepackage{fontawesome}
-\usepackage[sfdefault,light]{FiraSans}
-\usepackage{anyfontsize}
+\usepackage{titlesec}
 \usepackage{xcolor}
-\usepackage{tabularx}
-\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
 
+% Make every glyph map back to real Unicode text when the PDF is parsed.
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-%-------------------------------------------------- SETTINGS HERE --------------------------------------------------
-% Header settings
-\def \fullname {Ethan Haque}
-\def \subtitle {Full Stack Developer}
-
-\def \linkedinicon {\faLinkedin}
-\def \linkedinlink {https://www.linkedin.com/in/ethan-haque}
-\def \linkedintext {/Ethan-Haque}
-
-\def \phoneicon {\faPhone}
-\def \phonetext {250-880-4402}
-
-\def \emailicon {\faEnvelope}
-\def \emaillink {mailto:eth.haque@gmail.com}
-\def \emailtext {Eth.Haque@gmail.com}
-
-\def \githubicon {\faGithub}
-\def \githublink {https://github.com/Ethan-Haque}
-\def \githubtext {/Ethan-Haque}
-
- \def \websiteicon {\faGlobe}
- \def \websitelink {https://ethanhaque.ca}
- \def \websitetext {EthanHaque.ca}
-
-\def \headertype {\doublecol} % \singlecol or \doublecol
-
-% Misc settings
-\def \entryspacing {-0pt}
-
-\def \bulletstyle {\faAngleRight}
-
-% Define colours
-\definecolor{primary}{HTML}{000000}
-\definecolor{secondary}{HTML}{191919}
-\definecolor{accent}{HTML}{263238}
-\definecolor{links}{HTML}{0D47A1}
-
-%------------------------------------------------------------------------------------------------------------------- 
-
-% Defines to make listing easier
-\def \linkedin {\linkedinicon \hspace{3pt}\href{\linkedinlink}{\linkedintext}}
-\def \phone {\phoneicon \hspace{3pt}{ \phonetext}}
-\def \email {\emailicon \hspace{3pt}\href{\emaillink}{\emailtext}}
-\def \github {\githubicon \hspace{3pt}\href{\githublink}{\githubtext}}
-\def \website {\websiteicon \hspace{3pt}\href{\websitelink}{\websitetext}}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.55in}
-\addtolength{\evensidemargin}{-0.55in}
-\addtolength{\textwidth}{1.1in}
-\addtolength{\topmargin}{-0.6in}
-\addtolength{\textheight}{1.1in}
-
-% Define the link colours
+% PDF metadata (read by some ATS and AI tools)
 \hypersetup{
-    colorlinks=true,
-    urlcolor=links,
+  pdftitle={Ethan Haque - Full Stack Developer Resume},
+  pdfauthor={Ethan Haque},
+  pdfsubject={Resume},
+  pdfkeywords={Full Stack Developer, Angular, React, Next.js, TypeScript, Node.js, MongoDB, Stripe, Ionic, Docker}
 }
 
-% Set the margin alignment 
+\pagestyle{empty}
 \raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\linespread{1.0}
 
-%-------------------------
-% Custom commands
+% Section headings: plain bold text with a rule underneath
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
 
-% Sections
-\renewcommand{\section}[2]{\vspace{5pt}
-  \tcbox[on line,boxsep=0pt,left=2pt,right=2pt,top=2pt,bottom=2pt,colback=secondary]
-  {\color{white}\raggedbottom\normalsize\textbf{{#1}{\hspace{7pt}#2}}}
+% Bullets
+\setlist[itemize]{leftmargin=1.2em, itemsep=0pt, parsep=0pt, topsep=1pt, label=\textbullet}
+
+% \job{Title}{Company}{Dates}
+\newcommand{\job}[3]{%
+  \textbf{#1} \textbar{} #2 \hfill #3\par
 }
 
-% Entry start and end, for spacing
-\newcommand{\resumeEntryStart}{\begin{itemize}[leftmargin=2.5mm]}
-\newcommand{\resumeEntryEnd}{\end{itemize}\vspace{\entryspacing}}
-
-% Itemized list for the bullet points under an entry, if necessary
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=4.5mm]}
-\newcommand{\resumeItemListEnd}{\end{itemize}}
-
-% Resume item
-\renewcommand{\labelitemii}{\bulletstyle}
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+% \project{Name}{URL text}{URL}
+\newcommand{\project}[3]{%
+  \textbf{#1} -- \href{#3}{#2}\par
 }
 
-% Entry with title, subheading, date(s), and location
-\newcommand{\resumeEntryTSDL}[4]{
-  \vspace{-1pt}\item[]
-    \begin{tabularx}{0.97\textwidth}{X@{\hspace{60pt}}r}
-      \textbf{\color{primary}#1} & {\firabook\color{accent}\small#2} \\
-      \textit{\color{accent}\small#3} & \textit{\color{accent}\small#4} \\
-    \end{tabularx}\vspace{-6pt}
-}
-
-% Entry with title and date(s)
-\newcommand{\resumeEntryTD}[2]{
-  \vspace{-1pt}\item[]
-    \begin{tabularx}{0.97\textwidth}{X@{\hspace{60pt}}r}
-      \textbf{\color{primary}#1} & {\firabook\color{accent}\small#2} \\
-    \end{tabularx}\vspace{-6pt}
-}
-
-% Entry for special (skills)
-\newcommand{\resumeEntryS}[2]{
-  \item[]\small{
-    \textbf{\color{primary}#1 }{ #2 \vspace{-6pt}}
-  }
-}
-
-% Double column header
-\newcommand{\doublecol}[6]{
-  \begin{tabularx}{\textwidth}{Xr}
-    {
-      \begin{tabular}[c]{l}
-        \fontsize{35}{45}\selectfont{\color{primary}{{\textbf{\fullname}}}} \\
-        {\textit{\subtitle}} \\
-          {\faHome} Victoria, BC
-      \end{tabular}
-    } & {
-      \begin{tabular}[c]{l@{\hspace{1.5em}}l}
-        {\small#4} & {\small#1} \\
-        {\small#5} & {\small#2} \\
-        {\small#6} & {\small#3}
-      \end{tabular}
-    }
-  \end{tabularx}
-}
-
-% Single column header
-\newcommand{\singlecol}[6]{
-  \begin{tabularx}{\textwidth}{Xr}
-    {
-      \begin{tabular}[b]{l}
-        \fontsize{35}{45}\selectfont{\color{primary}{{\textbf{\fullname}}}} \\
-        {\textit{\subtitle}} % You could add a subtitle here
-      \end{tabular}
-    } & {
-      \begin{tabular}[c]{l}
-        {\small#1} \\
-        {\small#2} \\
-        {\small#3} \\
-        {\small#4} \\
-        {\small#5} \\
-        {\small#6}
-      \end{tabular}
-    }
-  \end{tabularx}
-}
+% \tech{list}
+\newcommand{\tech}[1]{\vspace{1pt}{\small\textbf{Technologies:} #1}\par\vspace{3pt}}
 
 \begin{document}
-%-------------------------------------------------- BEGIN HERE --------------------------------------------------
 
-%---------------------------------------------------- HEADER ----------------------------------------------------
+%----------------------------------- HEADER -----------------------------------
+{\centering
+  {\LARGE\bfseries Ethan Haque}\\[3pt]
+  Full Stack Developer\\[3pt]
+  {\small
+  Victoria, BC, Canada \textbar{}
+  250-880-4402 \textbar{}
+  \href{mailto:eth.haque@gmail.com}{eth.haque@gmail.com}\\[1pt]
+  \href{https://www.linkedin.com/in/ethan-haque}{linkedin.com/in/ethan-haque} \textbar{}
+  \href{https://github.com/Ethan-Haque}{github.com/Ethan-Haque} \textbar{}
+  \href{https://ethanhaque.ca}{ethanhaque.ca}
+  }\par}
 
-\headertype{\linkedin}{\github}{}{\website}{\email}{\phone} % Set the order of items here
+%----------------------------------- SUMMARY ----------------------------------
+\section{Summary}
+Full Stack Developer with 5 years of experience building and shipping production web and mobile
+applications. Lead developer of a same-day delivery and rideshare marketplace, owning the web app,
+two iOS/Android apps, the Node.js backend API, Stripe payments and cloud infrastructure. Strong in
+Angular, React, Next.js, TypeScript, Node.js, MongoDB and Docker.
 
+%----------------------------------- SKILLS -----------------------------------
+\section{Skills}
+\textbf{Languages:} TypeScript, JavaScript, HTML, CSS, Python, SQL\\
+\textbf{Frontend:} Angular, React, Next.js, Astro, Tailwind CSS, Framer Motion, responsive design\\
+\textbf{Backend and Databases:} Node.js, Express, REST APIs, Django, MongoDB, PostgreSQL, webhooks, authentication\\
+\textbf{Mobile:} Ionic, Capacitor, iOS and Android app development, App Store and Google Play deployment\\
+\textbf{Cloud, DevOps and APIs:} Docker, CI/CD, Git, DigitalOcean, Firebase, Stripe, Google Maps and Places API, Mapbox
 
-%-------------------------------------------------- WORK EXPERIENCE --------------------------------------------------
-\section{\faPieChart}{Work Experience}
+%--------------------------------- EXPERIENCE ---------------------------------
+\section{Experience}
 
-\resumeEntryStart
-    \resumeEntryTSDL
-      {E-Porter}{Aug 2022 -- Present}
-      {Full Stack Developer}{Full-time}
-    \resumeItemListStart
-      \resumeItem {Lead developer of E-Porter’s same-day delivery and rideshare marketplace, turning the founder’s vision into production features and owning every layer: web app, two mobile apps, backend API, and cloud infrastructure.}
-      \resumeItemListStart
-        \resumeItem {Architected marketplace payments: customer checkout, identity-verified driver onboarding, automated payouts, and a multi-wallet earnings ledger.}
-        \resumeItem {Launched a full rideshare product line: booking, ride lifecycle management, a dynamic fare engine, and geospatial rider-to-route matching.}
-        \resumeItem {Engineered the front-end and real-time features: live driver tracking, location-based job discovery, in-app messaging, and multi-channel notifications.}
-        \resumeItem {Shipped two iOS/Android apps and owned the backend and release pipeline: payment webhooks, scheduled jobs, database migrations, containerized CI/CD, and app store deployments.}
-      \resumeItemListEnd
-      \resumeItem {Angular, TypeScript, Node.js, Express, MongoDB, Stripe, Ionic, Capacitor, Docker, Google Maps, Mapbox, Firebase}
-    \resumeItemListEnd
+\job{Full Stack Developer}{E-Porter}{Aug 2022 -- Present}
+\begin{itemize}
+  \item Lead developer of E-Porter's same-day delivery and rideshare marketplace, turning the founder's
+        vision into production features and owning every layer: web app, two mobile apps, backend API
+        and cloud infrastructure.
+  \item Architected marketplace payments with Stripe: customer checkout, identity-verified driver
+        onboarding, automated payouts and a multi-wallet earnings ledger.
+  \item Launched a rideshare product line: booking, ride lifecycle, a dynamic fare engine and
+        geospatial rider-to-route matching.
+  \item Engineered the front end and real-time features: live driver tracking, location-based job
+        discovery, in-app messaging and multi-channel notifications.
+  \item Shipped two iOS and Android apps and owned the backend and release pipeline: payment webhooks,
+        scheduled jobs, database migrations, containerized CI/CD and app store deployments.
+\end{itemize}
+\tech{Angular, TypeScript, Node.js, Express, MongoDB, Stripe, Ionic, Capacitor, Docker, Google Maps, Mapbox, Firebase}
 
-    \resumeEntryTSDL
-      {Three Trees Technical | Consulting for E-Porter}{Nov 2021 -- Jun 2022}
-      {Full Stack Developer}{Full-time}
-    \resumeItemListStart
-      \resumeItem {Built the first version of the E-Porter delivery platform with a small consulting team.}
-      \resumeItemListStart
-        \resumeItem {Designed responsive web and mobile interfaces for a consistent cross-device experience.}
-        \resumeItem {Built the data models, API controllers, and authentication powering payments, logistics, and user management.}
-        \resumeItem {Hired directly by the client at the end of the engagement to take sole ownership of the platform.}
-      \resumeItemListEnd
-      \resumeItem {Angular, TypeScript, Node.js, Express, MongoDB, Ionic, Docker, Google Maps, Mapbox, Firebase}
-    \resumeItemListEnd
+\job{Full Stack Developer}{Three Trees Technical (consulting for E-Porter)}{Nov 2021 -- Jun 2022}
+\begin{itemize}
+  \item Built the first version of the E-Porter delivery platform with a small consulting team.
+  \item Designed responsive web and mobile interfaces for a consistent cross-device experience.
+  \item Built the data models, API controllers and authentication powering payments, logistics and
+        user management.
+  \item Hired directly by the client at the end of the engagement to take ownership of the platform.
+\end{itemize}
+\tech{Angular, TypeScript, Node.js, Express, MongoDB, Ionic, Docker, Google Maps, Mapbox, Firebase}
 
-    \resumeEntryTSDL
-      {Metl Solutions}{May 2021 -- Aug 2021}
-      {Backend Developer}{Internship}
-    \resumeItemListStart
-      \resumeItem {Built an MS Teams bot with a capstone team, owning chat event handling and backend API integration.}
-       \resumeItem {Node.js, Python, Django}
-    \resumeItemListEnd
-  \resumeEntryEnd
+\job{Backend Developer Intern}{Metl Solutions}{May 2021 -- Aug 2021}
+\begin{itemize}
+  \item Built a Microsoft Teams bot with a capstone team, owning chat event handling and backend API
+        integration.
+\end{itemize}
+\tech{Node.js, Python, Django}
 
-%---------------------------------------------- Client Websites ----------------------------------------------
-\section{\faDesktop}{Client Websites}
+%---------------------------------- PROJECTS ----------------------------------
+\section{Projects}
 
-\resumeEntryStart
-    \resumeEntryTD
-      {E-Porter}{\href{https://eporter.com/}{eporter.com}}
-    \resumeItemListStart
-    \resumeItem{Rebuilt E-Porter’s slow legacy marketing site into a fast, modern web app.}
-    \resumeItemListStart
-          \resumeItem {Cut load times from over 12 seconds to under 1 second, keeping the site lightweight for drivers needing quick access on the go or in rural areas.}
-          \resumeItem {Boosted search visibility with structured data and full SEO metadata.}
-          \resumeItem {Built an interactive live map of active driver routes across Canada, fed by the platform’s API.}
-       \resumeItemListEnd
-       \resumeItem {Next.js, React, TypeScript, TailwindCSS, Framer Motion, Mapbox}
-    \resumeItemListEnd
+\project{E-Porter Marketing Website}{eporter.com}{https://eporter.com/}
+\begin{itemize}
+  \item Rebuilt the legacy marketing site, cutting load times from over 12s to under 1s for drivers
+        on the go or in rural areas.
+  \item Boosted search visibility with structured data and full SEO metadata.
+  \item Built an interactive live map of active driver routes across Canada, fed by the platform's API.
+\end{itemize}
+\tech{Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Mapbox}
 
-  \resumeEntryTD
-      {Platinum Consulting \& Co.}{\href{https://platinumconsultingco.com/}{platinumconsultingco.com}}
-    \resumeItemListStart
-    \resumeItem{Developed a modern, brand-aligned business website focused on search visibility and user experience.}
-    \resumeItemListStart
-          \resumeItem {Used static-site generation for near-instant page loads and top-tier Lighthouse scores.}
-          \resumeItem {Implemented a Google Sheets--based CMS so the client can update content with automatic redeploys.}
-       \resumeItemListEnd
-       \resumeItem {Astro, React, TailwindCSS, CMS, Build Hooks}
-    \resumeItemListEnd
-  \resumeEntryEnd
+\project{Platinum Consulting \& Co. Website}{platinumconsultingco.com}{https://platinumconsultingco.com/}
+\begin{itemize}
+  \item Developed a brand-aligned business website focused on search visibility and user experience.
+  \item Used static site generation for near-instant page loads and top-tier Lighthouse scores.
+  \item Implemented a Google Sheets-based CMS so the client can update content, with automatic
+        redeploys through build hooks.
+\end{itemize}
+\tech{Astro, React, Tailwind CSS, Google Sheets CMS, Build Hooks}
 
-%-------------------------------------------------- EDUCATION --------------------------------------------------
-\section{\faGraduationCap}{Education}
-  \resumeEntryStart
-    \resumeEntryTSDL
-      {Camosun College}{Sep 2019 -- Aug 2021}
-      {Information and Computer Systems}{Diploma}
-      \resumeItemListStart
-      \resumeItem {Hands-on training in web and mobile programming, database design, and software operations.}
-      \resumeItemListEnd
-  \resumeEntryEnd
-  
-%-------------------------------------------------- PROGRAMMING SKILLS --------------------------------------------------
-\section{\faGears}{Skills}
- \resumeEntryStart
-  \resumeEntryS{Languages} {HTML, CSS, JavaScript, TypeScript, Python, SQL}
-  \resumeEntryS{Cloud \& Services} {Stripe, Firebase, Google Maps and Places API, Mapbox, DigitalOcean, Git, CI/CD, REST APIs}
-   \resumeEntryS{Frameworks \& Tools} {Angular, React, Next.js, Node.js, Express, MongoDB, PostgreSQL, Django, Ionic, Capacitor, Docker}
- \resumeEntryEnd
+%--------------------------------- EDUCATION ----------------------------------
+\section{Education}
+\job{Diploma, Information and Computer Systems}{Camosun College, Victoria, BC}{Sep 2019 -- Aug 2021}
+Coursework in web and mobile programming, database design and software operations.
 
 \end{document}
